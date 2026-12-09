@@ -410,7 +410,7 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
       <details><summary>How does booking work?</summary><p>Pick your dates in the calendar and send a request. We reply, usually within a few hours, with your total price and a secure payment link. Nothing is charged until you confirm.</p></details>
       <details><summary>Is the availability calendar up to date?</summary><p>Yes. It is synced with our booking calendar, so nights that are already booked show as unavailable.</p></details>
       <details><summary>How many guests can stay?</summary><p>The Aura Estate sleeps up to 14 guests in 4 bedrooms plus the living room. The Aura Residence sleeps up to 12 guests in 5 bedrooms plus the living room.</p></details>
-      <details><summary>What is included in the price?</summary><p>The calendar shows the nightly rate. Cleaning fee and taxes are added to your quote, and you see the full total before you pay.</p></details>
+      <details><summary>What is included in the price?</summary><p>The calendar shows the nightly rate. Each stay has a one-time $350 cleaning fee, and taxes are added to your quote. You see the full total before you pay.</p></details>
       <details><summary>Can we celebrate a special occasion?</summary><p>Parties and events are not allowed at The Aura Residence. Planning a birthday or a family gathering at either home? Message us before you book and we will tell you what is possible.</p></details>
       <details><summary>Is there parking?</summary><p>The Aura Estate has parking for up to 6 cars. The Aura Residence has free street parking.</p></details>
       <details><summary>Are the homes good for families with kids?</summary><p>Yes. Both homes have game lounges and private outdoor space, and The Aura Estate has a pack-and-play crib.</p></details>
@@ -561,6 +561,7 @@ const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y
 
 /* Nightly prices */
 let PRICES = null; const priceMaps = {};
+const CLEANING = 350; // one-time cleaning fee per stay, both homes
 function priceOf(p, d){ if (!PRICES) return null; const v = priceMaps[p][iso(d)]; if (v) return v; const w = d.getDay(); return (w === 5 || w === 6) ? PRICES[p].weekend : PRICES[p].weekday; }
 function estimate(p, a, b){ let t = 0; for (let d = new Date(a); d < b; d.setDate(d.getDate()+1)) { const v = priceOf(p, d); if (v == null) return null; t += v; } return t; }
 function showFrom(){ const t0 = iso(today); document.querySelectorAll('[data-from]').forEach(el => { const p = el.dataset.from; const vals = Object.entries(priceMaps[p]).filter(([k]) => k >= t0).map(([, v]) => v); el.innerHTML = 'From $' + Math.min(PRICES[p].weekday, ...vals).toLocaleString() + ' <span>/ night</span>'; }); }
@@ -609,7 +610,7 @@ function renderCal(){
   document.getElementById('calHint').textContent = !selIn ? 'Select check-in' : !selOut ? 'Select check-out' : `${nights()} night${nights()>1?'s':''} selected`;
   const estEl = document.getElementById('est'), tot = selIn && selOut ? estimate(current, selIn, selOut) : null;
   estEl.style.display = tot ? 'block' : 'none';
-  if (tot) estEl.innerHTML = '<b>Estimated $' + tot.toLocaleString() + '</b> for ' + nights() + ' night' + (nights() > 1 ? 's' : '') + ' (avg $' + Math.round(tot / nights()).toLocaleString() + ' / night). Cleaning fee and taxes are confirmed in our reply.';
+  if (tot) estEl.innerHTML = nights() + ' night' + (nights() > 1 ? 's' : '') + ' &times; avg $' + Math.round(tot / nights()).toLocaleString() + ' = $' + tot.toLocaleString() + '<br>Cleaning fee: $' + CLEANING + '<br><b>Estimated total: $' + (tot + CLEANING).toLocaleString() + '</b> plus taxes, confirmed in our reply.';
   const live = booked[current] && booked[current].live;
   document.getElementById('calNote').textContent = live ? 'Availability is synced with our booking calendar.' :
     'Availability is confirmed personally after you send your request.';
@@ -689,7 +690,9 @@ document.getElementById('bookForm').onsubmit = async e => {
     _template: 'table', _captcha: 'false', _replyto: data.email,
     Home: p.name, 'Check-in': data.checkin, 'Check-out': data.checkout,
     Nights: Math.round((co-ci)/864e5), Guests: data.guests,
-    'Estimated nightly total': estimate(data.property, ci, co) != null ? '$' + estimate(data.property, ci, co) : 'n/a',
+    'Nightly total': estimate(data.property, ci, co) != null ? '$' + estimate(data.property, ci, co) : 'n/a',
+    'Cleaning fee': '$' + CLEANING,
+    'Estimated total (before tax)': estimate(data.property, ci, co) != null ? '$' + (estimate(data.property, ci, co) + CLEANING) : 'n/a',
     Name: data.name, Email: data.email, Phone: data.phone, Message: data.message || '-'
   };
   try {
