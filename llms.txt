@@ -1,0 +1,10 @@
+# Aura Luxury Properties
+
+> Two private luxury vacation homes in Charlotte, North Carolina, available to book direct at https://auraluxuryproperties.com. Contact: contact@auraluxuryproperties.com
+
+## Homes
+- The Aura Estate (North Charlotte / University City): up to 14 guests, 4 bedrooms, 8 beds, 2.5 baths. Illuminated pool, hot tub, cedar sauna, cinema game lounge, arcade, billiards, gym, putting green, outdoor kitchen, parking for 6 cars. About 15 minutes from Uptown, NoDa, UNC Charlotte and Concord Mills.
+- The Aura Residence (Hidden Valley, near NoDa): up to 12 guests, 5 bedrooms, 6 beds, 3 baths. Two living wings, two full kitchens, game lounges, fenced yard with fire pit and BBQ grill. No parties or events.
+
+## Booking
+Guests choose dates on the site and send a booking request. The host replies with the total price and a secure payment link. Availability is synced with the host's booking calendar.
