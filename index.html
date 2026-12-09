@@ -146,6 +146,52 @@ form .btn:hover{background:transparent;color:var(--ink)}
 .from span{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:400}
 .est{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid #d6d2cb;font-size:.88rem;display:none}
 
+/* Hero search */
+.trust{margin-top:22px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#e9e6e1}
+.hsearch{display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;max-width:880px;margin:30px auto 0;background:rgba(14,14,14,.8);border:1px solid #555;text-align:left}
+.hsearch label{display:block;padding:10px 16px 12px;border-right:1px solid #444;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hsearch select,.hsearch input{display:block;width:100%;margin-top:4px;background:transparent;border:0;color:var(--paper);font-family:var(--sans);font-size:.9rem;color-scheme:dark}
+.hsearch select option{color:#111}
+.hsearch button{border:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:0 26px;cursor:pointer}
+.hero .more-link{display:inline-block;margin-top:18px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd}
+
+/* Area guide + FAQ */
+.guide,.faq{border-top:1px solid #222}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.guide-grid div{background:var(--ink);padding:30px 26px}
+.guide-grid h3{font-size:1.4rem;margin-bottom:8px}
+.guide-grid p{font-size:.88rem;color:var(--muted)}
+.faq-list{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.35rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:12px;color:#cfccc7;max-width:820px}
+.rules{margin:-10px 0 22px;font-size:.8rem;color:var(--muted)}
+
+/* Contact button, sticky bar, signup */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--paper);color:var(--ink);border:0;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.fab-menu{position:fixed;right:22px;bottom:92px;z-index:60;background:var(--char);border:1px solid var(--line);min-width:240px;display:none}
+.fab-menu.on{display:block}
+.fab-menu a{display:block;padding:14px 18px;text-decoration:none;font-size:.85rem;border-bottom:1px solid #2c2c2c}
+.fab-menu a:last-child{border:0}
+.sticky{display:none}
+.signup{display:flex;max-width:440px;margin:16px auto 0;border:1px solid var(--line)}
+.signup input{flex:1;min-width:0;background:transparent;border:0;padding:13px 14px;color:var(--paper);font-family:var(--sans)}
+.signup button{background:var(--paper);color:var(--ink);border:0;padding:0 18px;font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer}
+@media(max-width:900px){
+  .hsearch{grid-template-columns:1fr 1fr}
+  .hsearch label{border-bottom:1px solid #444}
+  .hsearch button{grid-column:span 2;padding:16px}
+  .guide-grid{grid-template-columns:1fr}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);border-top:1px solid #333;padding:12px 16px;gap:12px;align-items:center;justify-content:space-between}
+  .sticky span{font-size:.72rem;color:var(--muted)}
+  .fab{bottom:84px}
+  .fab-menu{bottom:152px}
+  footer{padding-bottom:120px}
+}
+
 /* Footer */
 footer{padding:70px 0 40px;border-top:1px solid #222;text-align:center}
 footer .mark{margin-bottom:24px}
@@ -179,6 +225,15 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
 }
 @media(max-width:520px){.perks{grid-template-columns:1fr}.amen{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
 </style>
+<link rel="canonical" href="https://auraluxuryproperties.com/">
+<meta property="og:url" content="https://auraluxuryproperties.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Aura Luxury Properties","url":"https://auraluxuryproperties.com","email":"contact@auraluxuryproperties.com"},
+{"@type":"VacationRental","name":"The Aura Estate","description":"Private estate in North Charlotte with pool, hot tub, sauna, cinema game lounge, putting green and gym. Sleeps 14.","url":"https://auraluxuryproperties.com/#estate","address":{"@type":"PostalAddress","addressLocality":"Charlotte","addressRegion":"NC","addressCountry":"US"},"containsPlace":{"@type":"Accommodation","occupancy":{"@type":"QuantitativeValue","maxValue":14},"numberOfBedrooms":4,"numberOfBathroomsTotal":2.5},"image":"https://a0.muscache.com/im/pictures/hosting/Hosting-1777649964547221080/original/d86192c3-63d6-4676-a7d6-685acadcc46b.jpeg"},
+{"@type":"VacationRental","name":"The Aura Residence","description":"Five-bedroom Charlotte home with two living wings, two kitchens and game lounges near NoDa. Sleeps 12.","url":"https://auraluxuryproperties.com/#residence","address":{"@type":"PostalAddress","addressLocality":"Charlotte","addressRegion":"NC","addressCountry":"US"},"containsPlace":{"@type":"Accommodation","occupancy":{"@type":"QuantitativeValue","maxValue":12},"numberOfBedrooms":5,"numberOfBathroomsTotal":3},"image":"https://a0.muscache.com/im/pictures/hosting/Hosting-1776981978260884158/original/f9290b80-8818-4e35-b203-f79fbd1d1a84.jpeg"}
+]}
+</script>
 </head>
 <body>
 
@@ -189,6 +244,8 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
     <ul id="menu">
       <li><a href="#estate">The Estate</a></li>
       <li><a href="#residence">The Residence</a></li>
+      <li><a href="#area">Charlotte</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#book">Book Direct</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -203,10 +260,15 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
       <div class="sub">LUXURY<br>PROPERTIES</div>
     </div>
     <p class="lead">Two private estates in Charlotte, North Carolina, made for families, friends and retreats. Book direct for our best rate and talk with us personally.</p>
-    <div class="ctas">
-      <a href="#book" class="btn solid">Check Availability</a>
-      <a href="#estate" class="btn">Explore the Homes</a>
-    </div>
+    <form class="hsearch" id="hsearch">
+      <label>Home<select id="h-prop"><option value="estate">The Aura Estate &middot; up to 14</option><option value="residence">The Aura Residence &middot; up to 12</option></select></label>
+      <label>Check-in<input type="date" id="h-in"></label>
+      <label>Check-out<input type="date" id="h-out"></label>
+      <label>Guests<input type="number" id="h-guests" min="1" max="14" value="6"></label>
+      <button type="submit">Check Availability</button>
+    </form>
+    <div class="trust">Book direct &middot; No platform service fee &middot; Estate rated &#9733; 5.0 on Airbnb</div>
+    <a href="#estate" class="more-link">Explore the homes &darr;</a>
   </div>
 </header>
 
@@ -315,8 +377,45 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
           <li><span>Bedroom 5</span><span>Queen</span></li>
           <li><span>Living room</span><span>Queen</span></li>
         </ul>
+        <p class="rules">House rules: no parties or events &middot; quiet hours 11 PM&ndash;7 AM &middot; registered guests only &middot; exterior cameras only</p>
         <a href="#book" class="btn solid" onclick="pickProperty('residence')">Request to Book</a>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- AREA GUIDE -->
+<section class="guide" id="area">
+  <div class="wrap">
+    <span class="eyebrow">Your Charlotte Guide</span>
+    <h2>Everything Charlotte, minutes away</h2>
+    <div class="guide-grid">
+      <div><h3>Uptown Charlotte</h3><p>Restaurants, rooftop bars, museums and the stadiums, about 15 minutes from both homes.</p></div>
+      <div><h3>NoDa Arts District</h3><p>Galleries, breweries and live music in Charlotte's creative neighborhood, close to both homes.</p></div>
+      <div><h3>Mallard Creek Greenway</h3><p>Walking and biking trails right next to The Aura Estate.</p></div>
+      <div><h3>UNC Charlotte</h3><p>About 15 minutes from The Aura Estate in University City, easy for campus visits and graduations.</p></div>
+      <div><h3>Concord Mills</h3><p>Outlet shopping and family entertainment about 15 minutes from The Aura Estate.</p></div>
+      <div><h3>Easy to Reach</h3><p>Quick access to I-85 and I-485 for road trips and the airport.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Good to Know</span>
+    <h2>Questions, answered</h2>
+    <div class="faq-list">
+      <details><summary>Why book direct instead of on Airbnb?</summary><p>You deal with us directly, skip the platform service fee and get a personal reply with your exact total. Same homes, same care.</p></details>
+      <details><summary>How does booking work?</summary><p>Pick your dates in the calendar and send a request. We reply, usually within a few hours, with your total price and a secure payment link. Nothing is charged until you confirm.</p></details>
+      <details><summary>Is the availability calendar up to date?</summary><p>Yes. It is synced with our booking calendar, so nights that are already booked show as unavailable.</p></details>
+      <details><summary>How many guests can stay?</summary><p>The Aura Estate sleeps up to 14 guests in 4 bedrooms plus the living room. The Aura Residence sleeps up to 12 guests in 5 bedrooms plus the living room.</p></details>
+      <details><summary>What is included in the price?</summary><p>The calendar shows the nightly rate. Cleaning fee and taxes are added to your quote, and you see the full total before you pay.</p></details>
+      <details><summary>Can we celebrate a special occasion?</summary><p>Parties and events are not allowed at The Aura Residence. Planning a birthday or a family gathering at either home? Message us before you book and we will tell you what is possible.</p></details>
+      <details><summary>Is there parking?</summary><p>The Aura Estate has parking for up to 6 cars. The Aura Residence has free street parking.</p></details>
+      <details><summary>Are the homes good for families with kids?</summary><p>Yes. Both homes have game lounges and private outdoor space, and The Aura Estate has a pack-and-play crib.</p></details>
+      <details><summary>Can I work remotely?</summary><p>Both homes have fast Wi-Fi, and The Aura Estate has a dedicated workspace.</p></details>
+      <details><summary>When will I get check-in details?</summary><p>Check-in and check-out times and your arrival instructions are sent with your booking confirmation.</p></details>
     </div>
   </div>
 </section>
@@ -384,9 +483,21 @@ footer a{text-decoration:none;border-bottom:1px solid #444}
     <div class="mark"><span class="c1"></span><span class="c2"></span><b>AURA</b><small>LUXURY PROPERTIES</small></div>
     <p>Charlotte, North Carolina</p>
     <p style="margin-top:8px"><a href="mailto:contact@auraluxuryproperties.com">contact@auraluxuryproperties.com</a></p>
+    <p style="margin-top:34px;color:var(--paper);font-family:var(--serif);font-size:1.4rem">Join our guest list</p>
+    <p>Updates and direct-booking offers, a few times a year.</p>
+    <form class="signup" id="signup"><input type="email" name="email" placeholder="Your email" required aria-label="Email"><button type="submit">Join</button></form>
+    <p id="signupMsg" style="margin-top:10px;font-size:.8rem"></p>
     <p style="margin-top:28px;font-size:.72rem">&copy; <span id="yr"></span> Aura Luxury Properties. All rights reserved.</p>
   </div>
 </footer>
+
+<button class="fab" id="fab" aria-label="Contact us">&#9993;</button>
+<div class="fab-menu" id="fabMenu">
+  <a href="#book">Request to book</a>
+  <a href="mailto:contact@auraluxuryproperties.com">Email us</a>
+  <a href="#faq">Read the FAQ</a>
+</div>
+<div class="sticky"><span>Book direct &middot; no platform fee</span><a href="#book" class="btn solid" style="padding:12px 20px">Check Availability</a></div>
 
 <div class="lb" id="lb" aria-hidden="true">
   <button class="x" aria-label="Close">&times;</button>
@@ -533,6 +644,33 @@ document.getElementById('f-prop').onchange = e => pickProperty(e.target.value);
 document.getElementById('f-in').min = iso(today);
 document.getElementById('f-out').min = iso(today);
 pickProperty('estate');
+
+/* Hero search */
+document.getElementById('h-in').min = iso(today);
+document.getElementById('h-out').min = iso(today);
+document.getElementById('hsearch').onsubmit = async e => {
+  e.preventDefault();
+  const p = document.getElementById('h-prop').value, a = document.getElementById('h-in').value, b = document.getElementById('h-out').value;
+  await pickProperty(p);
+  document.getElementById('f-guests').value = Math.min(+document.getElementById('h-guests').value || 2, PROPS[p].max);
+  if (a) { document.getElementById('f-in').value = a; document.getElementById('f-out').value = b || ''; document.getElementById('f-in').onchange(); }
+  document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+};
+
+/* Contact button */
+document.getElementById('fab').onclick = () => document.getElementById('fabMenu').classList.toggle('on');
+document.querySelectorAll('#fabMenu a').forEach(a => a.onclick = () => document.getElementById('fabMenu').classList.remove('on'));
+
+/* Guest list signup */
+document.getElementById('signup').onsubmit = async e => {
+  e.preventDefault();
+  const em = e.target.email.value, m = document.getElementById('signupMsg');
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body: JSON.stringify({ _subject:'New guest list signup', _template:'table', _captcha:'false', Email: em }) });
+    if (!r.ok) throw 0;
+    m.textContent = 'Thank you. You are on the list.'; e.target.reset();
+  } catch { m.textContent = 'Something went wrong. Please email us instead.'; }
+};
 
 /* Booking request */
 document.getElementById('bookForm').onsubmit = async e => {
